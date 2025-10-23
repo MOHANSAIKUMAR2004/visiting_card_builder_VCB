@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visiting Card Maker</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Libraries for export (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Visiting Card Maker</h1>
+      <p class="subtitle">Design, preview, and download your professional visiting card</p>
+    </header>
+
+    <main class="container">
+      <!-- Left: Form -->
+      <section class="controls">
+        <form id="cardForm" autocomplete="off">
+          <fieldset>
+            <legend>Personal Info</legend>
+            <label>Full Name
+              <input type="text" id="fullName" placeholder="Jane Doe" maxlength="60">
+            </label>
+
+            <label>Job Title / Profession
+              <input type="text" id="jobTitle" placeholder="Product Designer" maxlength="60">
+            </label>
+
+            <label>Company Name
+              <input type="text" id="companyName" placeholder="Acme Co." maxlength="60">
+            </label>
+
+            <label>Phone Number
+              <input type="tel" id="phone" placeholder="+91 98765 43210">
+            </label>
+
+            <label>Email Address
+              <input type="email" id="email" placeholder="you@example.com">
+            </label>
+
+            <label>Website / Portfolio
+              <input type="url" id="website" placeholder="https://your.site">
+            </label>
+
+            <label>Address
+              <input type="text" id="address" placeholder="City, State, Country">
+            </label>
+
+            <label>Logo (optional)
+              <input type="file" id="logoInput" accept="image/*">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Design</legend>
+            <label>Theme
+              <select id="themeSelect">
+                <option value="classic">Classic (Blue)</option>
+                <option value="dark">Dark</option>
+                <option value="muted">Muted (Earth)</option>
+                <option value="pink">Soft Pink</option>
+                <option value="mono">Monochrome</option>
+              </select>
+            </label>
+
+            <label>Accent color
+              <input type="color" id="accentColor" value="#146C94">
+            </label>
+
+            <label>Border radius
+              <input type="range" id="radius" min="0" max="20" value="8"> <small id="radiusVal">8px</small>
+            </label>
+
+            <label>Font pair
+              <select id="fontSelect">
+                <option value="inter-playfair">Inter + Playfair</option>
+                <option value="inter-only">Inter (Clean)</option>
+                <option value="playfair-only">Playfair (Elegant)</option>
+              </select>
+            </label>
+
+            <div class="theme-presets">
+              <button type="button" data-preset="preset1" class="preset">Preset 1</button>
+              <button type="button" data-preset="preset2" class="preset">Preset 2</button>
+              <button type="button" data-preset="preset3" class="preset">Preset 3</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Template Storage</legend>
+            <label>Template name
+              <input type="text" id="templateName" placeholder="My Card Template">
+            </label>
+            <div class="template-buttons">
+              <button type="button" id="saveTemplate">Save</button>
+              <button type="button" id="loadTemplate">Load</button>
+              <button type="button" id="deleteTemplate">Delete</button>
+            </div>
+
+            <label>Saved Templates
+              <select id="templatesList">
+                <option value="">-- none --</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" id="downloadPNG">Download PNG</button>
+            <button type="button" id="downloadPDF">Download PDF</button>
+            <button type="button" id="printCard">Print</button>
+            <button type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Live preview -->
+      <section class="preview-area">
+        <div class="preview-controls">
+          <small>Live Preview (actual card size below)</small>
+        </div>
+
+        <div class="card-stage">
+          <!-- Card wrapper keeps card centered and gives background -->
+          <div class="card-wrapper">
+            <div class="visiting-card" id="visitingCard" data-theme="classic" role="img" aria-label="Visiting card preview">
+              <div class="card-inner">
+                <div class="card-left">
+                  <div class="logo" id="logoPreview" title="Logo area">
+                    <span class="logo-placeholder">Logo</span>
+                  </div>
+                </div>
+
+                <div class="card-right">
+                  <div class="name" id="namePreview">Jane Doe</div>
+                  <div class="title" id="titlePreview">Product Designer</div>
+                  <div class="company" id="companyPreview">Acme Co.</div>
+
+                  <div class="contact">
+                    <div class="line"><span class="label">📞</span><span class="text" id="phonePreview">+91 98765 43210</span></div>
+                    <div class="line"><span class="label">✉️</span><span class="text" id="emailPreview">you@example.com</span></div>
+                    <div class="line"><span class="label">🔗</span><span class="text" id="websitePreview">your.site</span></div>
+                    <div class="line"><span class="label">📍</span><span class="text" id="addressPreview">City, State</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-caption">Card size: 3.5in × 2in (actual)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Created with ♥ · Responsive · Save templates in browser</small>
+    </footer>
+  </div>
+</body>
+</html>
